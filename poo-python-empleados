@@ -1,0 +1,49 @@
+# ---------------------------------------------------
+# Programa: Aplicación de Programación Orientada a Objetos
+# Autor: Karen
+# Descripción: Ejemplo de herencia, encapsulación y polimorfismo
+# ---------------------------------------------------
+
+# Clase base
+class Empleado:
+    def __init__(self, nombre, salario):
+        # Atributos encapsulados
+        self.__nombre = nombre
+        self.__salario = salario
+
+    # Métodos getter (encapsulación)
+    def get_nombre(self):
+        return self.__nombre
+
+    def get_salario(self):
+        return self.__salario
+
+    # Método que será sobrescrito (polimorfismo)
+    def calcular_bono(self):
+        return self.__salario * 0.10
+
+
+# Clase derivada (herencia)
+class EmpleadoTiempoCompleto(Empleado):
+    def __init__(self, nombre, salario, horas_extra):
+        super().__init__(nombre, salario)
+        self.horas_extra = horas_extra
+
+    # Polimorfismo: se sobrescribe el método
+    def calcular_bono(self):
+        return self.get_salario() * 0.20 + (self.horas_extra * 5)
+
+
+# Programa principal
+def main():
+    empleado1 = Empleado("Ana", 500)
+    empleado2 = EmpleadoTiempoCompleto("Carlos", 800, 10)
+
+    print("Empleado:", empleado1.get_nombre())
+    print("Bono:", empleado1.calcular_bono())
+
+    print("\nEmpleado:", empleado2.get_nombre())
+    print("Bono:", empleado2.calcular_bono())
+
+
+main()
